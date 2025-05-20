@@ -1,0 +1,180 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 195 80% 98%;
+    --foreground: 195 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 195 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 195 60% 15%;
+
+    --primary: 195 80% 40%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 195 40% 96%;
+    --secondary-foreground: 195 60% 20%;
+
+    --muted: 195 40% 96%;
+    --muted-foreground: 195 30% 40%;
+
+    --accent: 195 40% 96%;
+    --accent-foreground: 195 60% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 195 30% 90%;
+    --input: 195 30% 90%;
+    --ring: 195 80% 40%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-montserrat;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    @apply opacity-0 transition-all duration-1000;
+  }
+  
+  .reveal.active {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .reveal-delay-200 {
+    transition-delay: 200ms;
+  }
+
+  .reveal-delay-400 {
+    transition-delay: 400ms;
+  }
+
+  .reveal-delay-600 {
+    transition-delay: 600ms;
+  }
+
+  .wave-container {
+    @apply relative overflow-hidden;
+  }
+  
+  .wave-container::before {
+    content: '';
+    @apply block absolute bottom-0 left-0 w-[200%] h-32 bg-wave-pattern animate-wave;
+  }
+
+  .water-ripple {
+    @apply relative overflow-hidden;
+  }
+
+  .water-ripple::after {
+    content: '';
+    @apply absolute inset-0 bg-ripple-pattern opacity-20 pointer-events-none;
+    animation: ripple 10s infinite linear;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .text-shadow-md {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-aqua-600 to-aqua-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/20 border border-white/30;
+  }
+
+  .frosted-glass {
+    @apply backdrop-blur-md bg-white/80 border border-white/50 shadow-lg;
+  }
+}
+
+@keyframes ripple {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.section-padding {
+  @apply py-20 md:py-28;
+}
+
+.content-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.bubble-animation {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: bubble-rise 15s infinite ease-in;
+  opacity: 0.7;
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(100%) scale(0.3);
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
