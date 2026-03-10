@@ -62,11 +62,11 @@ const About = () => {
       
       <div className="content-container relative z-10">
         <div className="text-center mb-16">
-          <span className="inline-block text-aqua-600 font-medium mb-2 tracking-wider reveal">SINCE 2010</span>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-aqua-700 reveal font-playfair">About Mapple Aqua Pool</h2>
+          <span className="inline-block text-aqua-600 font-medium mb-2 tracking-wider reveal">SINCE 2017</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-aqua-700 reveal font-playfair">About Maple Aqua Pool</h2>
           <div className="w-20 h-1 bg-aqua-500 mx-auto mb-8 reveal"></div>
           <p className="max-w-3xl mx-auto text-lg text-gray-600 reveal">
-            Established in 2010, Mapple Aqua Pool is a premier swimming facility dedicated to providing an exceptional aquatic experience for swimmers of all ages and skill levels.
+            Established in 2017, Maple Aqua Pool is a premier swimming facility dedicated to providing an exceptional aquatic experience for swimmers of all ages and skill levels.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ const About = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-aqua-500/30 to-aqua-700/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
               <img 
                 src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80" 
-                alt="Mapple Aqua Pool" 
+                alt="Maple Aqua Pool" 
                 className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
@@ -88,7 +88,7 @@ const About = () => {
           <div>
             <h3 className="text-2xl md:text-3xl font-bold mb-6 text-aqua-700 reveal font-playfair">Dive into Excellence</h3>
             <p className="text-gray-600 mb-6 reveal">
-              Our state-of-the-art swimming pool is designed with the latest technology and amenities to ensure a safe, clean, and enjoyable swimming environment. Whether you're training for competition, learning to swim, or simply enjoying recreational swimming, Mapple Aqua Pool offers the perfect setting.
+              Our state-of-the-art swimming pool is designed with the latest technology and amenities to ensure a safe, clean, and enjoyable swimming environment. Whether you're training for competition, learning to swim, or simply enjoying recreational swimming, Maple Aqua Pool offers the perfect setting.
             </p>
             <p className="text-gray-600 mb-8 reveal">
               We pride ourselves on maintaining the highest standards of water quality and facility cleanliness, ensuring a premium experience for all our visitors.

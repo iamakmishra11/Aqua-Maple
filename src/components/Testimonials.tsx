@@ -45,13 +45,13 @@ const Testimonials = () => {
     {
       name: "Sarah Johnson",
       title: "Swimming Coach",
-      text: "Mapple Aqua Pool has the most advanced facilities I've used in my 15 years as a swimming coach. The water quality is exceptional, and the staff are always helpful and professional.",
+      text: "Maple Aqua Pool has the most advanced facilities I've used in my 15 years as a swimming coach. The water quality is exceptional, and the staff are always helpful and professional.",
       image: "https://i.pravatar.cc/150?img=1",
     },
     {
       name: "Michael Chen",
       title: "Regular Member",
-      text: "I've been coming to Mapple Aqua Pool for over 2 years now. The heated pool and clean facilities make my morning swims something I look forward to every day.",
+      text: "I've been coming to Maple Aqua Pool for over 2 years now. The heated pool and clean facilities make my morning swims something I look forward to every day.",
       image: "https://i.pravatar.cc/150?img=3",
     },
     {

@@ -77,7 +77,7 @@ const Location = () => {
                 </div>
                 <div>
                   <h4 className="text-lg font-medium text-aqua-600 mb-2">Email:</h4>
-                  <p className="text-gray-700">info@mappleaquapool.com</p>
+                  <p className="text-gray-700">info@Mapleaquapool.com</p>
                 </div>
               </div>
               
@@ -118,7 +118,7 @@ const Location = () => {
               style={{ border: 0 }} 
               allowFullScreen 
               loading="lazy"
-              title="Mapple Aqua Pool Location"
+              title="Maple Aqua Pool Location"
               className="w-full h-full"
             ></iframe>
             

@@ -25,7 +25,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* About Section */}
           <div>
-            <h3 className="text-xl font-bold mb-4 text-sky-900">Mapple Aqua Pool</h3>
+            <h3 className="text-xl font-bold mb-4 text-sky-900">Maple Aqua Pool</h3>
             <p className="text-gray-700 mb-6">
               We provide a premium swimming experience with state-of-the-art facilities in a clean and safe environment.
             </p>
@@ -95,8 +95,8 @@ const Footer = () => {
               </li>
               <li className="flex items-center">
                 <Mail size={18} className="mr-2 text-sky-600" />
-                <a href="mailto:info@mappleaquapool.com" className="text-gray-700 hover:text-sky-600 transition-colors">
-                  info@mappleaquapool.com
+                <a href="mailto:info@Mapleaquapool.com" className="text-gray-700 hover:text-sky-600 transition-colors">
+                  info@Mapleaquapool.com
                 </a>
               </li>
             </ul>
@@ -107,7 +107,7 @@ const Footer = () => {
         <div className="border-t border-sky-200 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-600 text-sm mb-4 md:mb-0">
-              &copy; {currentYear} Mapple Aqua Pool. All rights reserved.
+              &copy; {currentYear} Maple Aqua Pool. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <a href="#" className="text-sm text-gray-600 hover:text-sky-600 transition-colors">
