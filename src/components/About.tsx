@@ -31,12 +31,12 @@ const About = () => {
   const features = [
     {
       title: "Olympic Sized Pool",
-      description: "50-meter competition pool with 8 lanes and professional timing system",
+      description: "25-meter competition pool with 8 lanes and professional timing system",
       icon: <Bath className="w-12 h-12 text-aqua-500" />,
     },
     {
       title: "Water Filtration",
-      description: "Advanced UV water purification system ensuring the cleanest swimming experience",
+      description: "Advanced Sand Filteration Unit  system ensuring the cleanest swimming experience",
       icon: <Droplet className="w-12 h-12 text-aqua-500" />,
     },
     {
