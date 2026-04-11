@@ -30,7 +30,7 @@ const About = () => {
 
   const features = [
     {
-      title: "Olympic Sized Pool",
+      title: "Half Olympic Sized Pool",
       description: "25-meter competition pool with 8 lanes and professional timing system",
       icon: <Bath className="w-12 h-12 text-aqua-500" />,
     },
