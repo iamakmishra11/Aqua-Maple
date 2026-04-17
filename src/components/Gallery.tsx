@@ -1,66 +1,96 @@
+import { useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+const images = [
+  {
+    url: "/images/Mapple-aqua.jpeg",
+    title: "Aqua Swimming Pool",
+    description: "Crystal-clear main pool area for leisure and training.",
+  },
+  {
+    url: "/images/mapple-cafe.jpeg",
+    title: "Maple Cafe",
+    description: "Fresh snacks and drinks available at our on-site cafe.",
+  },
+  {
+    url: "/images/Screenshot 2026-03-27 172302.png",
+    title: "Main Entrance",
+    description: "Welcome gate view of Maple Aqua Swimming Pool.",
+  },
+  {
+    url: "/images/Screenshot 2026-03-27 172501.png",
+    title: "Poolside View",
+    description: "Spacious and clean poolside space with safety rings.",
+  },
+];
 
 const Gallery = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  
+
   useEffect(() => {
     const handleScroll = () => {
-      const reveals = document.querySelectorAll('.reveal');
-      
+      const reveals = document.querySelectorAll(".reveal");
+
       for (let i = 0; i < reveals.length; i++) {
         const windowHeight = window.innerHeight;
         const elementTop = reveals[i].getBoundingClientRect().top;
         const elementVisible = 150;
-        
+
         if (elementTop < windowHeight - elementVisible) {
-          reveals[i].classList.add('active');
+          reveals[i].classList.add("active");
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
     handleScroll();
-    
-    // Simulate images loading
-    setTimeout(() => setIsLoading(false), 1000);
-    
-    // Auto-advance slides
-    const slideInterval = setInterval(() => {
-      nextSlide();
-    }, 7000);
-    
+
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    let loadedCount = 0;
+
+    const preloadedImages = images.map((image) => {
+      const img = new Image();
+      img.src = image.url;
+
+      const markLoaded = () => {
+        loadedCount += 1;
+        if (isMounted && loadedCount >= images.length) {
+          setIsLoading(false);
+        }
+      };
+
+      img.onload = markLoaded;
+      img.onerror = markLoaded;
+
+      return img;
+    });
+
+    return () => {
+      isMounted = false;
+      preloadedImages.forEach((img) => {
+        img.onload = null;
+        img.onerror = null;
+      });
+    };
+  }, []);
+
+  useEffect(() => {
+    const slideInterval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 7000);
+
+    return () => {
       clearInterval(slideInterval);
     };
   }, []);
-  
-  const images = [
-    {
-      url: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80",
-      title: "Olympic Pool",
-      description: "Our main competition swimming pool with 8 lanes and Olympic standards"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80",
-      title: "Leisure Area",
-      description: "Relax and unwind by our luxurious poolside lounge area"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1518877593221-1f28583780b4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80",
-      title: "Children's Pool",
-      description: "Safe and fun swimming environment designed specifically for kids"
-    },
-    {
-      url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80",
-      title: "Swim Lanes",
-      description: "Professional swimming lanes for training and practice sessions"
-    },
-  ];
 
   const nextSlide = useCallback(() => {
     if (isTransitioning) return;
@@ -72,16 +102,21 @@ const Gallery = () => {
   const prevSlide = useCallback(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length);
+    setCurrentIndex(
+      (prevIndex) => (prevIndex - 1 + images.length) % images.length,
+    );
     setTimeout(() => setIsTransitioning(false), 500);
   }, [images.length, isTransitioning]);
 
-  const goToSlide = useCallback((index: number) => {
-    if (isTransitioning || index === currentIndex) return;
-    setIsTransitioning(true);
-    setCurrentIndex(index);
-    setTimeout(() => setIsTransitioning(false), 500);
-  }, [currentIndex, isTransitioning]);
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (isTransitioning || index === currentIndex) return;
+      setIsTransitioning(true);
+      setCurrentIndex(index);
+      setTimeout(() => setIsTransitioning(false), 500);
+    },
+    [currentIndex, isTransitioning],
+  );
 
   // Water ripple effect on click
   const createRipple = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -89,24 +124,29 @@ const Gallery = () => {
     const rect = button.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    
+
     const ripple = document.createElement("span");
     ripple.style.left = `${x}px`;
     ripple.style.top = `${y}px`;
     ripple.className = "absolute rounded-full bg-white/30 animate-water-ripple";
-    
+
     button.appendChild(ripple);
-    
+
     setTimeout(() => {
       ripple.remove();
     }, 1000);
   };
 
   return (
-    <section id="gallery" className="section-padding bg-gradient-to-b from-aqua-900 via-aqua-800 to-aqua-700 text-white">
+    <section
+      id="gallery"
+      className="section-padding bg-gradient-to-b from-aqua-900 via-aqua-800 to-aqua-700 text-white"
+    >
       <div className="content-container">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 reveal font-playfair">Our Gallery</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 reveal font-playfair">
+            Our Gallery
+          </h2>
           <div className="w-20 h-1 bg-aqua-200 mx-auto mb-8 reveal"></div>
           <p className="max-w-3xl mx-auto text-lg text-aqua-100 reveal">
             Take a tour of our world-class swimming facility
@@ -120,21 +160,21 @@ const Gallery = () => {
               <div className="w-16 h-16 border-4 border-aqua-200 border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
-        
+
           {/* Main Carousel */}
-          <div 
-            className="relative h-96 md:h-[500px] overflow-hidden rounded-xl shadow-2xl water-ripple" 
+          <div
+            className="relative h-96 md:h-[500px] overflow-hidden rounded-xl shadow-2xl water-ripple"
             onClick={createRipple}
           >
             {images.map((image, index) => (
-              <div 
+              <div
                 key={index}
                 className={`absolute inset-0 transition-all duration-700 ease-in-out transform ${
-                  index === currentIndex 
-                    ? 'opacity-100 z-10 translate-x-0 scale-100' 
-                    : index < currentIndex 
-                      ? 'opacity-0 z-0 -translate-x-full scale-95' 
-                      : 'opacity-0 z-0 translate-x-full scale-95'
+                  index === currentIndex
+                    ? "opacity-100 z-10 translate-x-0 scale-100"
+                    : index < currentIndex
+                      ? "opacity-0 z-0 -translate-x-full scale-95"
+                      : "opacity-0 z-0 translate-x-full scale-95"
                 }`}
               >
                 <img
@@ -185,9 +225,9 @@ const Gallery = () => {
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`transition-all duration-300 ${
-                  index === currentIndex 
-                    ? 'w-10 h-3 bg-white rounded-full' 
-                    : 'w-3 h-3 bg-white/40 hover:bg-white/60 rounded-full'
+                  index === currentIndex
+                    ? "w-10 h-3 bg-white rounded-full"
+                    : "w-3 h-3 bg-white/40 hover:bg-white/60 rounded-full"
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
                 disabled={isTransitioning}
@@ -198,16 +238,16 @@ const Gallery = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 reveal">
           {images.map((image, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`overflow-hidden rounded-lg h-48 cursor-pointer transition-all duration-500 transform hover:-translate-y-1 hover:shadow-2xl ${
-                currentIndex === index ? 'ring-4 ring-aqua-300' : ''
+                currentIndex === index ? "ring-4 ring-aqua-300" : ""
               }`}
               onClick={() => goToSlide(index)}
             >
-              <img 
-                src={image.url} 
-                alt={image.title} 
+              <img
+                src={image.url}
+                alt={image.title}
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-3">

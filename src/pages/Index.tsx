@@ -13,7 +13,7 @@ import Footer from '../components/Footer';
 const Index = () => {
   useEffect(() => {
     // Update page title
-    document.title = 'Mapple Aqua Pool | Luxury Swimming Experience';
+    document.title = 'Maple Aqua Pool | Luxury Swimming Experience';
   }, []);
 
   return (

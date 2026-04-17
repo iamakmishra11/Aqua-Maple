@@ -51,7 +51,7 @@ const Navbar = () => {
               />
               <span className={`transition-all duration-500 ${
                 isScrolled ? 'text-aqua-500' : 'text-aqua-200'
-              }`}>Mapple</span> Aqua Pool
+              }`}>Maple</span> Aqua Pool
             </a>
           </div>
           

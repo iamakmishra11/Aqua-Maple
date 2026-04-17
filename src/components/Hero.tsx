@@ -72,7 +72,7 @@ const Hero = () => {
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-['DM_Serif_Display'] text-white leading-tight tracking-wide drop-shadow-md mb-4 animate-fadeInUp">
           Dive Into <br />
           <span className="bg-gradient-to-r from-teal-300 to-cyan-400 bg-clip-text text-transparent">
-            Mapple Aqua Pool
+            Maple Aqua Pool
           </span>
         </h1>
 
